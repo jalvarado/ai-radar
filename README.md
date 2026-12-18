@@ -70,10 +70,8 @@ Sources are tiered by **signal per minute**. Tier 1 goes into the daily scan. Ti
 | **TLDR AI** | Densest daily scan, about 20 links of launches, research, and engineering | `https://tldr.tech/api/rss/ai` |
 | **TLDR (Tech), TLDR Dev, TLDR DevOps, TLDR InfoSec** | Same format for broader engineering, devops, and security | `https://tldr.tech/api/rss/dev`, `/devops`, `/infosec` |
 | **AINews (smol.ai)** | Very comprehensive. It summarizes AI Discords, Reddit, and X daily, so it catches things before newsletters do | `https://latent.space/feed` (posts titled `[AINews]`) |
-| **Ben's Bites** | Builder and product angle: what's launching and what people use | `https://www.bensbites.com/feed` |
 | **Simon Willison's Weblog** | The single best practitioner voice on LLMs, agents, and security. Short, frequent, honest | `https://simonwillison.net/atom/everything/` |
-| **Hacker News (AI-filtered)** | Community reaction and what engineers argue about | `https://hnrss.org/newest?q=agent+OR+LLM+OR+MCP&points=100` |
-| **The Neuron** | Accessible daily "everything that happened in AI today" | theneuron.ai (via web search) |
+| **Hacker News (AI-filtered)** | Community reaction and what engineers argue about | `https://hnrss.org/newest?q=agent+OR+LLM+OR+MCP+OR+Claude+OR+OpenAI&points=100` (Algolia HN API as fallback) |
 
 ### Tier 2: Weekly deep dives and synthesis
 
@@ -88,15 +86,17 @@ Sources are tiered by **signal per minute**. Tier 1 goes into the daily scan. Ti
 | **The Pragmatic Engineer** (Gergely Orosz) | How AI is changing engineering orgs, hiring, and careers. Best source for **career** signal (paid) |
 | **ByteByteGo** | System design and architecture, visual explainers |
 | **InfoQ** (architecture + AI/ML feeds) | Enterprise architecture, conference talks, adoption reports |
-| **Architecture Weekly** (Oskar Dudycz) | Curated architecture and distributed systems links |
+| **Cloudflare Blog** | Agent infrastructure and security write-ups from Cloudflare's own production systems |
+| **AWS Architecture Blog** | "How we built it" architecture posts on AWS, including AgentCore |
+| **Hugging Face Daily Papers** | Weekly skim of the most-discussed research papers |
 | **Martin Fowler's site** | Slow but authoritative. Has a running series on GenAI and software delivery |
 | **Software Lead Weekly / LeadDev** | Engineering leadership and org changes |
 | **Thoughtworks Technology Radar** (twice a year) | Adopt/Trial/Assess/Hold calls on tools and techniques |
 
 ### Tier 3: Primary sources (where news actually originates)
 
-- **Lab engineering blogs and changelogs:** Anthropic (News + **Engineering** blog), OpenAI (News + Developers blog + cookbook), Google DeepMind / Google Developers AI, Meta AI, Mistral, Microsoft AI / Azure AI Foundry, AWS ML blog / Bedrock AgentCore.
-- **Agent tooling releases:** GitHub release feeds are blocked in scheduled cloud sessions, so track releases through package registries. PyPI: `https://pypi.org/rss/project/<name>/releases.xml` for `langgraph`, `google-adk`, `pydantic-ai`, `openai-agents`, `a2a-sdk`, `mcp`, `strands-agents`. npm: `https://registry.npmjs.org/<pkg>` for `@anthropic-ai/claude-code`, `@openai/codex`, `@modelcontextprotocol/sdk`. Read changelogs from `raw.githubusercontent.com/<org>/<repo>/main/CHANGELOG.md`. The GitHub Changelog is at `https://github.blog/changelog/feed/`.
+- **Lab engineering blogs and changelogs:** Anthropic (News + **Engineering** blog), OpenAI (News + Developers blog + cookbook), Google DeepMind / Google Developers AI, Meta AI, Mistral, Microsoft AI / Azure AI Foundry, AWS ML blog / Bedrock AgentCore. (Mistral is checked weekly; TLDR AI covers its big launches the same day.)
+- **Agent tooling releases:** GitHub release feeds are blocked in scheduled cloud sessions, so track releases through package registries. PyPI: `https://pypi.org/rss/project/<name>/releases.xml` for `langgraph`, `google-adk`, `pydantic-ai`, `openai-agents`, `a2a-sdk`, `mcp`, `strands-agents`, `claude-agent-sdk`, `bedrock-agentcore`. npm: `https://registry.npmjs.org/<pkg>` for `@anthropic-ai/claude-code`, `@openai/codex`, `@modelcontextprotocol/sdk`. Read changelogs from `raw.githubusercontent.com/<org>/<repo>/main/CHANGELOG.md`. The GitHub Changelog is at `https://github.blog/changelog/feed/`.
 - **Research:** arXiv cs.AI / cs.CL / cs.SE (filtered through **Hugging Face Daily Papers**, `https://huggingface.co/papers`), plus METR, Epoch AI, and Stanford HAI for capability and trend measurement.
 - **Benchmarks and leaderboards:** LMArena, SWE-bench, Terminal-Bench, Artificial Analysis, METR time-horizon reports.
 - **Security:** OWASP Top 10 for LLM / Agentic AI, Embrace The Red (Johann Rehberger), Simon Willison's `prompt-injection` tag.
