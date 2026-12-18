@@ -67,7 +67,7 @@ Sources are tiered by **signal per minute**. Tier 1 goes into the daily scan. Ti
 |---|---|---|
 | **TLDR AI** | Densest daily scan, about 20 links of launches, research, and engineering | `https://tldr.tech/api/rss/ai` |
 | **TLDR (Tech), TLDR Dev, TLDR DevOps, TLDR InfoSec** | Same format for broader engineering, devops, and security | `https://tldr.tech/api/rss/dev`, `/devops`, `/infosec` |
-| **AINews (smol.ai)** | Very comprehensive. It summarizes AI Discords, Reddit, and X daily, so it catches things before newsletters do | `https://news.smol.ai/rss.xml` |
+| **AINews (smol.ai)** | Very comprehensive. It summarizes AI Discords, Reddit, and X daily, so it catches things before newsletters do | `https://latent.space/feed` (posts titled `[AINews]`) |
 | **Ben's Bites** | Builder and product angle: what's launching and what people use | `https://www.bensbites.com/feed` |
 | **Simon Willison's Weblog** | The single best practitioner voice on LLMs, agents, and security. Short, frequent, honest | `https://simonwillison.net/atom/everything/` |
 | **Hacker News (AI-filtered)** | Community reaction and what engineers argue about | `https://hnrss.org/newest?q=agent+OR+LLM+OR+MCP&points=100` |
