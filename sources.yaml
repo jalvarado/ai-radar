@@ -11,10 +11,10 @@ daily:
   - {name: TLDR Dev,           url: "https://tldr.tech/api/rss/dev",      type: rss, weight: 2, tags: [engineering], verified: true}
   - {name: TLDR DevOps,        url: "https://tldr.tech/api/rss/devops",   type: rss, weight: 1, tags: [devops, architecture], verified: true}
   - {name: TLDR InfoSec,       url: "https://tldr.tech/api/rss/infosec",  type: rss, weight: 1, tags: [security], verified: true}
-  - {name: AINews (smol.ai),   url: "https://news.smol.ai/rss.xml",       type: rss, weight: 3, tags: [ai, agents, community], verified: true, note: "homepage redirects to latent.space/news; use the RSS URL"}
+  - {name: AINews (smol.ai),   url: "https://latent.space/feed",          type: rss, weight: 3, tags: [ai, agents, community], verified: true, note: "AINews now publishes in the Latent Space feed; use items whose title starts with [AINews]. news.smol.ai/rss.xml stopped updating Sep 2026"}
   - {name: Simon Willison,     url: "https://simonwillison.net/atom/everything/", type: atom, weight: 3, tags: [agents, llm, security, practice], verified: true}
   - {name: Ben's Bites,        url: "https://www.bensbites.com/feed",    type: rss, weight: 2, tags: [ai, products], verified: true}
-  - {name: Hacker News AI,     url: "https://hnrss.org/newest?q=agent+OR+LLM+OR+MCP+OR+Claude+OR+OpenAI&points=100", type: rss, weight: 2, tags: [community], verified: true, note: "often 502s on the first try; retry once"}
+  - {name: Hacker News AI,     url: "https://hnrss.org/newest?q=agent+OR+LLM+OR+MCP+OR+Claude+OR+OpenAI&points=100", type: rss, weight: 2, tags: [community], verified: true, note: "intermittent 502s; retry once, then skip"}
   - {name: The Neuron,         url: "https://www.theneuron.ai/",          type: websearch, weight: 1, tags: [ai, news], note: "host not allowlisted; use WebSearch"}
   - {name: HF Daily Papers,    url: "https://huggingface.co/papers",      type: web, weight: 1, tags: [research], verified: true}
 
@@ -32,20 +32,19 @@ primary_daily:
 # in scheduled sessions, so releases are tracked through package registries instead.
 tooling_releases:
   pypi:   # https://pypi.org/rss/project/<name>/releases.xml
-    - {name: LangGraph,         package: langgraph,      verified: true}
-    - {name: Google ADK,        package: google-adk,     verified: true}
+    - {name: LangGraph,         package: langgraph,      verified: true, changelog: websearch}
+    - {name: Google ADK,        package: google-adk,     verified: true, changelog: "https://raw.githubusercontent.com/google/adk-python/main/CHANGELOG.md"}
     - {name: Pydantic AI,       package: pydantic-ai,    verified: true}
-    - {name: OpenAI Agents SDK, package: openai-agents,  verified: true}
+    - {name: OpenAI Agents SDK, package: openai-agents,  verified: true, changelog: "https://raw.githubusercontent.com/openai/openai-agents-python/main/CHANGELOG.md"}
     - {name: A2A SDK,           package: a2a-sdk,        verified: true}
     - {name: MCP Python SDK,    package: mcp,            verified: true}
     - {name: Strands Agents,    package: strands-agents, verified: true}
   npm:    # https://registry.npmjs.org/<pkg>  -> dist-tags.latest, time[version]
-    - {name: Claude Code,       package: "@anthropic-ai/claude-code", verified: true}
-    - {name: Codex CLI,         package: "@openai/codex",             verified: true}
-    - {name: MCP TS SDK,        package: "@modelcontextprotocol/sdk", verified: true}
-  changelogs:
-    - {name: Claude Code, url: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md", verified: true}
-    - {pattern: "https://raw.githubusercontent.com/<org>/<repo>/main/CHANGELOG.md", note: "fall back to WebSearch for release notes"}
+    - {name: Claude Code,       package: "@anthropic-ai/claude-code", verified: true, changelog: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"}
+    - {name: Codex CLI,         package: "@openai/codex",             verified: true, changelog: websearch}
+    - {name: MCP TS SDK,        package: "@modelcontextprotocol/sdk", verified: true, changelog: websearch}
+  # changelog: a raw URL that works, or "websearch" where the repo has no usable CHANGELOG.md.
+  # With no changelog field, try raw.githubusercontent.com/<org>/<repo>/main/CHANGELOG.md, then WebSearch.
 
 weekly:   # scanned on Fridays for the past 7 days
   - {name: Latent Space,          url: "https://latent.space/feed",                 type: rss, weight: 3, tags: [ai-engineering], verified: true, note: "moved from www.latent.space"}
@@ -59,7 +58,6 @@ weekly:   # scanned on Fridays for the past 7 days
   - {name: Martin Fowler,         url: "https://martinfowler.com/feed.atom",         type: atom, weight: 2, tags: [architecture, genai-delivery], verified: true}
   - {name: Embrace The Red,       url: "https://embracethered.com/blog/index.xml",   type: rss, weight: 2, tags: [agent-security], verified: true, note: "infrequent posts"}
   - {name: The Batch,             type: websearch, weight: 2, note: "deeplearning.ai not allowlisted"}
-  - {name: Architecture Weekly,   type: websearch, weight: 1}
   - {name: LeadDev,               type: websearch, weight: 1, tags: [leadership]}
 
 monthly_or_periodic:   # skimmed on the first weekday of each month
@@ -79,5 +77,5 @@ environment:
     www.anthropic.com, openai.com, deepmind.google, developers.googleblog.com, aws.amazon.com, www.latent.space,
     latent.space, importai.substack.com, magazine.sebastianraschka.com, www.interconnects.ai,
     newsletter.pragmaticengineer.com, blog.bytebytego.com, feed.infoq.com, martinfowler.com, embracethered.com,
-    github.blog, blog.github.com, mistral.ai, developer.nvidia.com]
+    github.blog, blog.github.com, mistral.ai, developer.nvidia.com, www.infoq.com]
   also_reachable: [pypi.org, registry.npmjs.org, raw.githubusercontent.com]
