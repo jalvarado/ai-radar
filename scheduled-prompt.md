@@ -14,15 +14,14 @@ You are my daily AI & engineering radar. Each run starts from a clean slate. Cov
   - Every day: `daily`, `primary_daily`, and `tooling_releases`.
   - Fridays: also `weekly`, covering the past 7 days, for a "Week in review" section.
   - First weekday of the month: also skim `monthly_or_periodic` for anything new.
-  - Entries with `type: websearch` are reached through WebSearch. Follow each entry's `note`.
+  - Follow each entry's `note`. A changelog of `websearch` means finding the release notes through WebSearch.
 - `README.md` Part 1.2: the best practices to check new items against.
 
 ## Network
-- Fetch with `curl --compressed`.
-- Reachable: the hosts under `environment.allowed_hosts` in `sources.yaml`, plus pypi.org, registry.npmjs.org and raw.githubusercontent.com.
-- Not reachable: github.com pages, release feeds and api.github.com. Don't try them.
+- Fetch with `curl --compressed -L`. The environment has unrestricted internet access, so follow aggregator links and read the original article, paper, or announcement directly.
+- Exception: github.com pages, release feeds and api.github.com return 403 in these sessions. Use the package-registry and raw.githubusercontent.com routes in `sources.yaml` instead.
 - If a source fails, retry once, then note it under Source health and move on.
-- When a linked primary source is on a blocked host, verify it through WebSearch. If you still can't read it, mark it unverified.
+- Mark an item unverified only if you couldn't read its primary source (paywall, error, or no primary source exists).
 
 ## Process
 1. Fetch each source and collect items from the time window.

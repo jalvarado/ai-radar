@@ -126,13 +126,12 @@ Latent Space, Dwarkesh Podcast, No Priors, Cognitive Revolution, Practical AI, A
 3. **Keep state.** Store seen URLs and a running "themes" file so the agent can say "this is the third week MCP security has come up."
 4. **Rank against your profile.** Give the agent a short `profile.md` (role, stack, goals, things you don't care about). Relevance to you matters more than global hype.
 5. **Always link the primary source.** Instruct the agent to follow aggregator links to the original announcement or paper and cite that.
-6. **Network access:** the scheduled task runs in the "AI radar digest" cloud environment. Its allowlist is in `sources.yaml` under `environment`. Sources on other hosts go through web search.
+6. **Network access:** the scheduled task runs in the "AI radar digest" cloud environment, which has unrestricted internet access so the agent can follow aggregator links to original sources. That's acceptable because runs hold no secrets, connectors or push access. Revisit this if you ever give the runs credentials. GitHub pages and APIs stay blocked, so releases come from PyPI and npm.
 
 The scheduled task (weekdays at 6:41 AM ET, emailed) fetches `scheduled-prompt.md`, `profile.md` and `sources.yaml` from the `main` branch of this repo at the start of every run.
 
 **To change the digest, edit those files and push to `main`.** The next run picks up the change. Note that:
 - The repo must stay public, because runs read it through `raw.githubusercontent.com` without credentials.
-- A new source on a host that isn't in `environment.allowed_hosts` also needs adding to the "AI radar digest" environment's allowlist (Settings → Environments). Until then, the agent falls back to web search.
 
 ---
 

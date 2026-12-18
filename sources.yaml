@@ -15,7 +15,7 @@ daily:
   - {name: Simon Willison,     url: "https://simonwillison.net/atom/everything/", type: atom, weight: 3, tags: [agents, llm, security, practice], verified: true}
   - {name: Ben's Bites,        url: "https://www.bensbites.com/feed",    type: rss, weight: 2, tags: [ai, products], verified: true}
   - {name: Hacker News AI,     url: "https://hnrss.org/newest?q=agent+OR+LLM+OR+MCP+OR+Claude+OR+OpenAI&points=100", type: rss, weight: 2, tags: [community], verified: true, note: "intermittent 502s; retry once, then skip"}
-  - {name: The Neuron,         url: "https://www.theneuron.ai/",          type: websearch, weight: 1, tags: [ai, news], note: "host not allowlisted; use WebSearch"}
+  - {name: The Neuron,         url: "https://www.theneuron.ai/",          type: web, weight: 1, tags: [ai, news]}
   - {name: HF Daily Papers,    url: "https://huggingface.co/papers",      type: web, weight: 1, tags: [research], verified: true}
 
 primary_daily:
@@ -57,8 +57,8 @@ weekly:   # scanned on Fridays for the past 7 days
   - {name: InfoQ AI/ML,           url: "https://feed.infoq.com/ai-ml-data-eng/",     type: rss, weight: 2, verified: true}
   - {name: Martin Fowler,         url: "https://martinfowler.com/feed.atom",         type: atom, weight: 2, tags: [architecture, genai-delivery], verified: true}
   - {name: Embrace The Red,       url: "https://embracethered.com/blog/index.xml",   type: rss, weight: 2, tags: [agent-security], verified: true, note: "infrequent posts"}
-  - {name: The Batch,             type: websearch, weight: 2, note: "deeplearning.ai not allowlisted"}
-  - {name: LeadDev,               type: websearch, weight: 1, tags: [leadership]}
+  - {name: The Batch,             url: "https://www.deeplearning.ai/the-batch/", type: web, weight: 2}
+  - {name: LeadDev,               url: "https://leaddev.com/", type: web, weight: 1, tags: [leadership]}
 
 monthly_or_periodic:   # skimmed on the first weekday of each month
   - {name: HN Who's Hiring,           url: "https://news.ycombinator.com/submitted?id=whoishiring", tags: [career, skills-demand]}
@@ -73,9 +73,5 @@ monthly_or_periodic:   # skimmed on the first weekday of each month
 
 environment:
   name: AI radar digest
-  allowed_hosts: [tldr.tech, news.smol.ai, simonwillison.net, hnrss.org, www.bensbites.com, huggingface.co,
-    www.anthropic.com, openai.com, deepmind.google, developers.googleblog.com, aws.amazon.com, www.latent.space,
-    latent.space, importai.substack.com, magazine.sebastianraschka.com, www.interconnects.ai,
-    newsletter.pragmaticengineer.com, blog.bytebytego.com, feed.infoq.com, martinfowler.com, embracethered.com,
-    github.blog, blog.github.com, mistral.ai, developer.nvidia.com, www.infoq.com]
-  also_reachable: [pypi.org, registry.npmjs.org, raw.githubusercontent.com]
+  network: unrestricted   # since 2026-12-18; agents can follow any aggregator link
+  blocked: [github.com, api.github.com]   # cloud sessions only reach GitHub repos attached to them
