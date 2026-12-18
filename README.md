@@ -10,6 +10,7 @@ This folder contains:
 | `sources.yaml` | Machine-readable source list (tiers, cadence, feed URLs, topic tags) for a scheduled agent to read |
 | `digest-prompt.md` | The original, generic digest prompt (assumes saved state between runs) |
 | `scheduled-prompt.md` | Instructions the weekday scheduled task fetches and follows on every run |
+| `source-review-prompt.md` | Instructions for the monthly scheduled source review, which audits `sources.yaml` and proposes new sources |
 | `profile.md` | Your profile; the digest ranks items against it |
 
 ---
@@ -129,6 +130,8 @@ Latent Space, Dwarkesh Podcast, No Priors, Cognitive Revolution, Practical AI, A
 6. **Network access:** the scheduled task runs in the "AI radar digest" cloud environment, which has unrestricted internet access so the agent can follow aggregator links to original sources. That's acceptable because runs hold no secrets, connectors or push access. Revisit this if you ever give the runs credentials. GitHub pages and APIs stay blocked, so releases come from PyPI and npm.
 
 The scheduled task (weekdays at 6:41 AM ET, emailed) fetches `scheduled-prompt.md`, `profile.md` and `sources.yaml` from the `main` branch of this repo at the start of every run.
+
+A second scheduled task, **Monthly AI radar source review** (the 1st of each month at 6:33 AM ET, emailed), follows `source-review-prompt.md`. It checks every source's health and signal, searches for new aggregators, blogs and tooling worth adding, and emails proposed `sources.yaml` edits. It can't push, so you apply the changes you approve.
 
 **To change the digest, edit those files and push to `main`.** The next run picks up the change. Note that:
 - The repo must stay public, because runs read it through `raw.githubusercontent.com` without credentials.
