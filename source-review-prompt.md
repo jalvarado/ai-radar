@@ -14,6 +14,7 @@ You maintain the source list for my daily AI & engineering digest. Once a month,
 - `sources.yaml`: the current source list, including tiers (`daily`, `primary_daily`, `tooling_releases`, `weekly`, `monthly_or_periodic`), weights, notes and the environment's network constraints.
 - `scheduled-prompt.md`: how the daily digest uses the sources, so you know what format and cadence a source must fit.
 - `README.md` Part 2: why each source was chosen.
+- `youtube.yaml`: YouTube channels for the Friday "Watch this week" section (fetch it from the same repo).
 
 ## Network
 - Fetch with `curl --compressed -L`. The environment has unrestricted internet access.
@@ -38,6 +39,12 @@ For each candidate:
 - Judge it on the same criteria as Step 1: relevance to my profile, originality, posting frequency, and overlap with existing sources.
 - Recommend at most 8 additions. Prefer fewer, high-signal sources over many marginal ones. Don't propose vendor marketing feeds unless they regularly publish technical substance.
 
+## Step 2b: Review YouTube channels
+- For each channel in `youtube.yaml`, fetch its feed (`https://www.youtube.com/feeds/videos.xml?channel_id=<id>`, no key needed). Report uploads in the past 30 days and the share that are long-form (chaptered, no hashtags in the title) and relevant to my profile. Recommend removing channels that have gone quiet, shifted to hype, or mostly post clips.
+- Look for new channels: conference channels (talks with chapters), practitioner channels from companies running agents in production, and channels the text sources have linked to repeatedly. Look in particular for a technical AWS channel (AWS Events is mostly executive keynotes).
+- To get a channel ID, fetch `https://www.youtube.com/@<handle>` and read the `"externalId"` value. Video pages and transcripts are blocked from cloud sessions, so judge channels from their feeds.
+- Recommend at most 3 YouTube additions, and propose them as `youtube.yaml` entries.
+
 ## Step 3: Keep the list balanced
 - The daily tier should stay small enough for the digest to read in one run (roughly 25 sources including releases). If you add to it, propose what to drop or demote.
 - Avoid adding several sources that cover the same ground.
@@ -56,6 +63,9 @@ A table: Action (add / remove / fix URL / re-tier / reweight) | Source | Tier | 
 
 ## Proposed sources.yaml edits
 A fenced YAML block with the exact entries to add or change, in the file's existing format, ready to paste. List removals as comments.
+
+## Proposed youtube.yaml edits
+Same format, for channel changes. Leave this section out if there are none.
 
 ## Source health
 One line per source with a problem (status, newest item date). Then one line: "All other N sources healthy."

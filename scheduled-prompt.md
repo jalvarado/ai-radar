@@ -36,7 +36,12 @@ You are my daily AI & engineering radar. Each run starts from a clean slate. Cov
    - Relevance to my profile.
    - Momentum: how many independent sources covered it.
    - Penalize hype, funding-only news, and vendor marketing with no technical substance.
-5. Write the report.
+5. **Fridays only: YouTube.** Pick videos for "Watch this week":
+   - Fetch https://raw.githubusercontent.com/jalvarado/ai-radar/main/youtube.yaml and https://raw.githubusercontent.com/jalvarado/ai-radar/main/tools/youtube_scan.py into a new empty folder, then run `python3 -I youtube_scan.py youtube.yaml sources.yaml > candidates.json` (copy `sources.yaml` there too).
+   - The script needs no API key. It returns up to 30 candidates with views, like rate, how the video compares with its channel's usual views, chapters, approximate length, and which text sources linked to it. Video pages and transcripts are blocked from cloud sessions, so don't try to open them.
+   - The score is only a pre-filter. Choose 3 to 5 videos by relevance to my profile, judged from the title, description and chapters. Prefer practitioner talks, case studies and deep dives on themes that came up in this week's text sources. Skip product ads, no-code tips, news recaps and general AI commentary, even if they score well. A video with few views is fine if it's clearly on-topic.
+   - If nothing is worth an hour of my time, say so in one line instead of padding.
+6. Write the report.
 
 ## Output
 Your final message IS the report, and it gets emailed to me. Use this format:
@@ -58,6 +63,10 @@ One item worth 30-60 min, why, and a suggested reading order as a numbered list.
 2. [Title of second read](https://...) - what to get from it (~20 min)
 
 ## Week in review (Fridays only)
+
+## Watch this week (Fridays only, max 5)
+For each: **[Title](video URL)** - channel, approx. length - 1-2 sentences on why it's worth my time and how it connects to this week's themes - **Jump to:** 2-4 chapter timestamps worth watching, each as a link (`https://www.youtube.com/watch?v=<id>&t=<seconds>s`) with the chapter name.
+Then up to 2 one-line "Also relevant" links.
 
 ## Source health
 One line: feeds that failed or went quiet, and any source URL in sources.yaml that needs fixing.

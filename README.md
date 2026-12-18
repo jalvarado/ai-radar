@@ -12,6 +12,8 @@ This folder contains:
 | `scheduled-prompt.md` | Instructions the weekday scheduled task fetches and follows on every run |
 | `source-review-prompt.md` | Instructions for the monthly scheduled source review, which audits `sources.yaml` and proposes new sources |
 | `scheduled-tasks.md` | Both scheduled tasks: schedules, environment, task IDs, and the short prompts stored in each task |
+| `youtube.yaml` | YouTube channels and scoring settings for the Friday "Watch this week" section |
+| `tools/youtube_scan.py` | Keyless scan that scores recent videos from those channels and from YouTube links in the text sources |
 | `profile.md` | Your profile; the digest ranks items against it |
 
 ---
@@ -109,9 +111,16 @@ Sources are tiered by **signal per minute**. Tier 1 goes into the daily scan. Ti
 - **Stack Overflow Developer Survey** (annual), **State of AI Report** (annual, Oct), **Stanford AI Index** (annual, Apr), and **Menlo Ventures / a16z** enterprise AI reports, for adoption trends.
 - **Hacker News "Who's Hiring"** (monthly): which skills are in demand. An agent can diff keyword frequency month over month.
 
-### Podcasts and video (optional, consume selectively)
+### Podcasts and video
+The Friday digest includes a **"Watch this week"** section of at most 5 videos. `tools/youtube_scan.py` reads the channel feeds in `youtube.yaml` (no API key needed) and scores recent videos on:
+- like rate (technical talks typically get about 1%)
+- views compared with the channel's usual numbers
+- chapter count
+- links to code, papers or slides
+- hype words in the title
+- links from your text sources, excluding a source linking its own videos
 
-Latent Space, Dwarkesh Podcast, No Priors, Cognitive Revolution, Practical AI, AI Engineer YouTube channel. Have the agent summarize transcripts and flag episodes worth your time instead of listening to all of them.
+It skips Shorts and hashtag clips. The agent then picks videos by relevance to your profile; the score is only a pre-filter. Video pages and transcripts are blocked from cloud sessions, so judgments come from titles, descriptions and chapters. The monthly source review maintains the channel list.
 
 ---
 

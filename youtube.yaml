@@ -1,0 +1,29 @@
+# YouTube channels for the Friday "Watch this week" section of the digest.
+# Read by tools/youtube_scan.py and maintained by the monthly source review.
+#
+# Channel feeds (https://www.youtube.com/feeds/videos.xml?channel_id=<id>) need no API key.
+# Video pages and transcripts are blocked from cloud sessions, so videos are judged on
+# feed metadata (views, likes, description, chapters) plus citations from the text sources.
+#
+# To find a channel ID: open https://www.youtube.com/@<handle> and search the page source for "externalId".
+# self_feed: a text-source feed run by the same people; its links to this channel don't count as citations.
+
+channels:
+  - {name: AI Engineer,       handle: aiDotEngineer,   id: UCLKPca3kwwd-B59HNr-_lvA, weight: 3, tags: [agent-engineering, conference], note: "AI Engineer conference talks and workshops; chaptered long-form"}
+  - {name: Latent Space,      handle: LatentSpacePod,  id: UCxBcwypKK-W3GHd_RZ9FZrQ, weight: 3, tags: [agent-engineering, interviews], self_feed: "https://latent.space/feed"}
+  - {name: Google Cloud Tech, handle: GoogleCloudTech, id: UCJS9pqu9BzkAMNTmzNMNhvg, weight: 2, tags: [cloud, agents, how-to], note: "mixes no-code Gemini tips with engineering explainers; judge relevance strictly"}
+  - {name: InfoQ,             handle: InfoQ,           id: UCkQX1tChV7Z7l1LFF4L9j_g, weight: 2, tags: [architecture, conference], note: "QCon talks and podcast clips; many hashtag clips get filtered out"}
+  - {name: Dwarkesh Patel,    handle: DwarkeshPatel,   id: UCXl4i9dYBrFOabk0xGmbkRA, weight: 1, tags: [industry, long-form-interviews], note: "AI industry and policy; include only when directly career-relevant"}
+
+# Tried in the 2026-12-18 test and left out:
+#   OpenAI, Anthropic, Google DeepMind: mostly product ads and launch clips the text digest already covers.
+#   AWS Events: executive and re:Invent keynotes with little engineering depth. The monthly review should look for a more technical AWS channel.
+#   Andrej Karpathy: excellent but rarely posts (no uploads in 4 weeks). Kept as a watchlist candidate.
+#   Latent Space TV (UCvi5jNRoRVm436TVAXet1kQ): paper-club recordings, very low views.
+
+scoring:
+  window_days: 7
+  like_rate_benchmark: 0.01     # technical talks typically get 0.5-1.5% likes per view
+  min_age_days_for_like_rate: 3 # like rates on brand-new videos are noise
+  citation_bonus: 3             # per independent text source linking the video
+  max_candidates: 30            # how many scored candidates the script passes to the agent
