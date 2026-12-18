@@ -53,7 +53,9 @@ For each: **Title** - 2-3 sentences on what happened and why it matters to me - 
 New or changed guidance on agent architecture, context engineering, evals, security, or coding-agent workflows. Quote it and link it. Leave this section out if there's nothing.
 
 ## Recommended deep dive
-One item worth 30-60 min, why, and a suggested reading order.
+One item worth 30-60 min, why, and a suggested reading order as a numbered list. Every reading-list entry must include its full markdown link, even if the same link appears earlier in the report, so I can work from this section alone. Example:
+1. [Title of first read](https://...) - what to get from it (~15 min)
+2. [Title of second read](https://...) - what to get from it (~20 min)
 
 ## Week in review (Fridays only)
 
