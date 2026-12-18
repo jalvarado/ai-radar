@@ -11,6 +11,7 @@ This folder contains:
 | `digest-prompt.md` | The original, generic digest prompt (assumes saved state between runs) |
 | `scheduled-prompt.md` | Instructions the weekday scheduled task fetches and follows on every run |
 | `source-review-prompt.md` | Instructions for the monthly scheduled source review, which audits `sources.yaml` and proposes new sources |
+| `scheduled-tasks.md` | Both scheduled tasks: schedules, environment, task IDs, and the short prompts stored in each task |
 | `profile.md` | Your profile; the digest ranks items against it |
 
 ---
