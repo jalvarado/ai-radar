@@ -14,6 +14,8 @@ This folder contains:
 | `scheduled-tasks.md` | Both scheduled tasks: schedules, environment, task IDs, and the short prompts stored in each task |
 | `youtube.yaml` | YouTube channels and scoring settings for the Friday "Watch this week" section |
 | `tools/youtube_scan.py` | Keyless scan that scores recent videos from those channels and from YouTube links in the text sources |
+| `tools/youtube_seed_search.py`, `tools/youtube_seed_vet.py` | One-off wide YouTube search for new channels, and channel vetting |
+| `research/` | One-off research reports, such as the initial YouTube search |
 | `profile.md` | Your profile; the digest ranks items against it |
 
 ---
