@@ -14,10 +14,16 @@ channels:
   - {name: Google Cloud Tech, handle: GoogleCloudTech, id: UCJS9pqu9BzkAMNTmzNMNhvg, weight: 2, tags: [cloud, agents, how-to], note: "mixes no-code Gemini tips with engineering explainers; judge relevance strictly"}
   - {name: InfoQ,             handle: InfoQ,           id: UCkQX1tChV7Z7l1LFF4L9j_g, weight: 2, tags: [architecture, conference], note: "QCon talks and podcast clips; many hashtag clips get filtered out"}
   - {name: Dwarkesh Patel,    handle: DwarkeshPatel,   id: UCXl4i9dYBrFOabk0xGmbkRA, weight: 1, tags: [industry, long-form-interviews], note: "AI industry and policy; include only when directly career-relevant"}
+  - {name: Stanford Online,        handle: stanfordonline,    id: UCBa5G_ESCn8Yd4vw5U-gIcg, weight: 2, tags: [courses, agents, llms], note: "only agent/LLM course lectures (CS329Z, CME295 and similar); skip other courses"}
+  - {name: AWS Developers,         handle: awsdevelopers,     id: UCT-nPlVzJI-ccQXlxjSvJmw, weight: 2, tags: [aws, agentcore, how-to]}
+  - {name: LangChain,              handle: LangChain,         id: UCC-lyoTfSrcJzA1ab3APAgw, weight: 2, tags: [agent-engineering, evals], note: "vendor channel; prefer concept and case-study videos over product demos"}
+  - {name: Beyond Coding,          handle: BeyondCoding,      id: UCdMz6KKEDW_1Qqas-ya7S6w, weight: 2, tags: [coding-agents, leadership, interviews]}
+  - {name: The Pragmatic Engineer, handle: pragmaticengineer, id: UCPbwhExawYrn9xxI21TFfyw, weight: 2, tags: [career, eng-orgs, interviews], self_feed: "https://newsletter.pragmaticengineer.com/feed"}
 
+# Five channels added after research/youtube-initial-search-2026-12.md.
 # Tried in the 2026-12-18 test and left out:
 #   OpenAI, Anthropic, Google DeepMind: mostly product ads and launch clips the text digest already covers.
-#   AWS Events: executive and re:Invent keynotes with little engineering depth. The monthly review should look for a more technical AWS channel.
+#   AWS Events: executive and re:Invent keynotes with little engineering depth. AWS Developers covers the technical side.
 #   Andrej Karpathy: excellent but rarely posts (no uploads in 4 weeks). Kept as a watchlist candidate.
 #   Latent Space TV (UCvi5jNRoRVm436TVAXet1kQ): paper-club recordings, very low views.
 

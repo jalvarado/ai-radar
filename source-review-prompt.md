@@ -41,7 +41,7 @@ For each candidate:
 
 ## Step 2b: Review YouTube channels
 - For each channel in `youtube.yaml`, fetch its feed (`https://www.youtube.com/feeds/videos.xml?channel_id=<id>`, no key needed). Report uploads in the past 30 days and the share that are long-form (chaptered, no hashtags in the title) and relevant to my profile. Recommend removing channels that have gone quiet, shifted to hype, or mostly post clips.
-- Look for new channels: conference channels (talks with chapters), practitioner channels from companies running agents in production, and channels the text sources have linked to repeatedly. Look in particular for a technical AWS channel (AWS Events is mostly executive keynotes).
+- Look for new channels: conference channels (talks with chapters), practitioner channels from companies running agents in production, and channels the text sources have linked to repeatedly.
 - To get a channel ID, fetch `https://www.youtube.com/@<handle>` and read the `"externalId"` value. Video pages and transcripts are blocked from cloud sessions, so judge channels from their feeds.
 - Recommend at most 3 YouTube additions, and propose them as `youtube.yaml` entries.
 
