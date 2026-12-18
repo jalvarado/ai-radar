@@ -1,8 +1,8 @@
 # Source list for the scheduled AI/engineering digest agent.
 # Status as of the 2026-12-18 test run, from the "AI radar digest" cloud environment.
 # verified: true = fetched successfully with items. weight = prior on importance (1-3).
-# NOTE: the scheduled task carries its own copy of this list in its prompt (see scheduled-prompt.md).
-# If you edit this file, update the scheduled task's prompt too.
+# The scheduled digest fetches this file from the main branch on every run.
+# Edits pushed to main take effect on the next run. Keep it valid YAML.
 
 profile_file: profile.md
 
@@ -62,7 +62,7 @@ weekly:   # scanned on Fridays for the past 7 days
   - {name: Architecture Weekly,   type: websearch, weight: 1}
   - {name: LeadDev,               type: websearch, weight: 1, tags: [leadership]}
 
-monthly_or_periodic:   # not in the scheduled task yet
+monthly_or_periodic:   # skimmed on the first weekday of each month
   - {name: HN Who's Hiring,           url: "https://news.ycombinator.com/submitted?id=whoishiring", tags: [career, skills-demand]}
   - {name: Thoughtworks Tech Radar,   url: "https://www.thoughtworks.com/radar", tags: [adoption]}
   - {name: OWASP GenAI Security,      url: "https://genai.owasp.org/",           tags: [security]}

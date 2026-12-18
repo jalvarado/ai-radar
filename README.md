@@ -9,7 +9,7 @@ This folder contains:
 | `README.md` | This brief: the state of AI agents, best practices, and a curated source list with reasons for each pick |
 | `sources.yaml` | Machine-readable source list (tiers, cadence, feed URLs, topic tags) for a scheduled agent to read |
 | `digest-prompt.md` | The original, generic digest prompt (assumes saved state between runs) |
-| `scheduled-prompt.md` | The exact prompt the weekday scheduled task runs (no saved state, emailed report) |
+| `scheduled-prompt.md` | Instructions the weekday scheduled task fetches and follows on every run |
 | `profile.md` | Your profile; the digest ranks items against it |
 
 ---
@@ -128,7 +128,11 @@ Latent Space, Dwarkesh Podcast, No Priors, Cognitive Revolution, Practical AI, A
 5. **Always link the primary source.** Instruct the agent to follow aggregator links to the original announcement or paper and cite that.
 6. **Network access:** the scheduled task runs in the "AI radar digest" cloud environment. Its allowlist is in `sources.yaml` under `environment`. Sources on other hosts go through web search.
 
-The scheduled task (weekdays at 6:41 AM ET, emailed) runs `scheduled-prompt.md`. `sources.yaml` is the machine-readable list.
+The scheduled task (weekdays at 6:41 AM ET, emailed) fetches `scheduled-prompt.md`, `profile.md` and `sources.yaml` from the `main` branch of this repo at the start of every run.
+
+**To change the digest, edit those files and push to `main`.** The next run picks up the change. Note that:
+- The repo must stay public, because runs read it through `raw.githubusercontent.com` without credentials.
+- A new source on a host that isn't in `environment.allowed_hosts` also needs adding to the "AI radar digest" environment's allowlist (Settings → Environments). Until then, the agent falls back to web search.
 
 ---
 
