@@ -5,8 +5,8 @@ The digest agent ranks every item against this file. Edit it freely. The agent s
 ## Who I am
 - **Role:** Software engineer (IC, senior track). I'm growing into a technical leader for AI adoption on my team or in my org.
 - **Primary areas:** AWS / cloud infrastructure, backend and distributed systems, data and ML platforms.
-- **Languages / tools:** _[fill in, e.g. Python, TypeScript, Java, Terraform/CDK]_
-- **Domain / industry:** _[fill in, e.g. fintech, healthcare, SaaS. This helps weight regulation and compliance news.]_
+- **Languages / tools:** Python, Terraform, SAS, AWS Lake Formation, SageMaker Unified Studio.
+- **Domain / industry:** Government and public health research data. The work is regulated: data use agreements and federal compliance (FedRAMP, HIPAA). Weight news on governing agent access to sensitive data, and compliance rules for AI in government and healthcare, higher.
 
 ## What I want from the digest (in priority order)
 1. **Build agents at work.** Help me design, ship, and operate production agent systems on AWS and similar infrastructure: architectures, MCP/A2A integration, tool design, context engineering, evals, observability, cost, and reliability.
